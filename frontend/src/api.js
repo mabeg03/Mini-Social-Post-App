@@ -1,3 +1,4 @@
+const API = import.meta.env.VITE_API_URL || "";
 const TOKEN_KEY = "social_token";
 
 export function getToken() {
@@ -23,7 +24,7 @@ async function request(path, options = {}) {
     headers["Content-Type"] = "application/json";
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(API + path, { ...options, headers });
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {

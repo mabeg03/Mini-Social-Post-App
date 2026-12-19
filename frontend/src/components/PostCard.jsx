@@ -60,7 +60,11 @@ export default function PostCard({ post, onChange }) {
 
       {post.text && <p className="post-text">{post.text}</p>}
       {post.image && (
-        <img className="post-image" src={post.image} alt="Post attachment" />
+        <img
+          className="post-image"
+          src={(import.meta.env.VITE_API_URL || "") + post.image}
+          alt="Post attachment"
+        />
       )}
 
       <div className="post-stats">
